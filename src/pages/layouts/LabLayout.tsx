@@ -7,7 +7,11 @@ import { getDefaultDataset } from '../../utils/layoutUtils';
 import { Forest } from './Forest';
 
 export type Lab = ReturnType<typeof useLab>;
-const config = { randomForest: { kind: 'forest', other: 'circles', title: 'Random Forest' } } as const;
+import { Boost } from './Boost';
+const config = {
+    xgboost: { kind: 'boost', other: 'moons', title: 'XGBoost' },
+    randomForest: { kind: 'forest', other: 'circles', title: 'Random Forest' },
+} as const;
 type Lesson = keyof typeof config;
 export function LabLayout({ algorithm }: { algorithm: Lesson }) {
     const [preset, choose] = useState(getDefaultDataset(algorithm));
@@ -26,6 +30,7 @@ function Experiment({
     preset,
     choose,
     rate,
+    setRate,
     reset,
 }: {
     algorithm: Lesson;
@@ -54,6 +59,16 @@ function Experiment({
                     onChange={choose}
                 />
                 {kind === 'forest' && button}
+                {kind === 'boost' && (
+                    <label>
+                        Learning rate{' '}
+                        <select className={action} value={rate} onChange={(e) => setRate(+e.target.value)}>
+                            {[0.05, 0.1, 0.3, 0.5, 1].map((v) => (
+                                <option key={v}>{v}</option>
+                            ))}
+                        </select>
+                    </label>
+                )}
             </div>
             <div className="flex flex-wrap gap-2 items-center">
                 <button
@@ -71,7 +86,8 @@ function Experiment({
                     Reset
                 </button>
                 <span role="status">
-                    {current?.model.trees.length ?? 0} trees {job && !error ? ' · Calculating…' : ''}
+                    {current?.model.trees.length ?? 0} {current?.model.trees.length === 1 ? 'tree' : 'trees'}{' '}
+                    {job && !error ? ' · Calculating…' : ''}
                 </span>
             </div>
             {error && (
@@ -92,7 +108,11 @@ function Experiment({
             controlsSlot={controls}
             visualizationSlot={
                 current ? (
-                    <Forest lab={lab} frame={current} />
+                    kind === 'boost' ? (
+                        <Boost lab={lab} frame={current} />
+                    ) : (
+                        <Forest lab={lab} frame={current} />
+                    )
                 ) : (
                     <p>{error ? 'Calculation paused' : 'Preparing the first example…'}</p>
                 )

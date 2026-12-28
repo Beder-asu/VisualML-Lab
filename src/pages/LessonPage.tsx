@@ -33,6 +33,7 @@ const layoutMap: Record<string, React.ComponentType<{ algorithm: any }>> = {
     logisticRegression: GradientDescentLayout,
     svm: GradientDescentLayout,
     decisionTree: DecisionTreeLayout,
+    xgboost: LabLayout,
     randomForest: LabLayout,
     // Future layouts can be added here:
     // randomForest: RandomForestLayout,

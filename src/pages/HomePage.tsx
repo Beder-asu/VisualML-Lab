@@ -47,6 +47,13 @@ const algorithms: AlgorithmCard[] = [
         description: 'Grow a forest and trace the votes behind a prediction.',
         category: 'classification',
         icon: <Activity className="w-8 h-8 text-indigo-600" />
+    },
+    {
+        id: 'xgboost',
+        name: 'XGBoost',
+        description: 'Follow how each new tree adjusts a prediction.',
+        category: 'classification',
+        icon: <Activity className="w-8 h-8 text-indigo-600" />
     }
 ]
 

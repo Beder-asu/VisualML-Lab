@@ -24,6 +24,17 @@ function classify(trees, point) {
         return "Tie"
     return "B" if 2 * votes > len(trees) else "A"`,
     },
+    xgboost: {
+        javascript: `// Apply the fitted trees in order
+function probability(trees, point, rate) {
+  const score = trees.reduce((s,t) => s + rate*t.predict(point), 0)
+  return 1 / (1 + Math.exp(-score))
+}`,
+        python: `from math import exp
+def probability(trees, point, rate):
+    score = sum(rate * tree.predict([point])[0] for tree in trees)
+    return 1 / (1 + exp(-score))`,
+    },
     linearRegression: {
         javascript: `class LinearRegression {
     constructor(lr = 0.1, nIter = 1000) {

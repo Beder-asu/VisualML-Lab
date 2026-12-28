@@ -23,8 +23,8 @@ describe('layoutUtils', () => {
             expect(getDefaultDataset('randomForest')).toBe('overlap');
         });
 
-        it('returns "blobs" for xgboost', () => {
-            expect(getDefaultDataset('xgboost')).toBe('blobs');
+        it('returns "nested" for xgboost', () => {
+            expect(getDefaultDataset('xgboost')).toBe('nested');
         });
 
         it('returns "iris-2d" for unknown algorithm', () => {

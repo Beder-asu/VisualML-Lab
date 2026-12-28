@@ -15,6 +15,16 @@ Each tree learns from a sample drawn with replacement. At each split it consider
 
 Every tree gets one vote, even on another page. A tied leaf chooses A. Equal forest votes show a tie. The share of votes is not a calibrated probability.`
     },
+    xgboost: {
+        title: "XGBoost",
+        markdown: `**Learn in rounds**
+
+Start with equal odds. Each small tree adjusts a running score. An orange bar raises the chance of B and a blue bar lowers it.
+
+**Try it** Step through the rounds and watch the circled errors. Select an earlier round to replay it. An adjustment can help one group while hurting another.
+
+A smaller learning rate takes shorter steps. Changing it restarts training because each tree depends on the previous scores.`
+    },
     linearRegression: {
         title: "Linear Regression",
         markdown: `
@@ -113,26 +123,7 @@ Traverse from root to leaf based on split rules and return the leaf's class pred
 `
     },
 
-    xgboost: {
-        title: "XGBoost (Gradient Boosted Trees)",
-        markdown: `
-**Description:** A **sequential ensemble** that builds trees one at a time. Each new tree corrects the mistakes (pseudo-residuals) of previous trees.
 
-**How it works:**
-1. Initialize scores (logits) to zero
-2. For each boosting round:
-   - Compute residual = $y_{\\text{true}} - p_k$
-   - Train a **Regression Tree** on those residuals
-   - Update logits: $\\text{logits} \\mathrel{+}= \\alpha \\cdot \\text{tree\\_prediction}$
-
-**Softmax (Classification):**
-$p_k = \\frac{e^{z_k}}{\\sum e^{z_j}}$
-
-**Logit Update:**
-$z_k^{(t+1)} = z_k^{(t)} + \\alpha \\cdot h_k^{(t)}(X)$
-*(where $\\alpha$ is learning rate, $h_k$ is the tree)*
-`
-    }
 };
 
 export default conceptData;
