@@ -32,7 +32,10 @@ The project is both an educational product and an engineering experiment in keep
 | Linear Regression | The fitted line and loss on the preset synthetic linear dataset | Learning rate, iteration limit |
 | Logistic Regression | A classification boundary, predictions, and convergence behavior on the preset two-feature Iris dataset | Learning rate, iteration limit |
 | Support Vector Machine | The evolving linear decision boundary and hinge-loss training on preset synthetic blobs | Learning rate, regularization, iteration limit |
-| Decision Tree | Level-by-level tree growth alongside the corresponding 2D decision regions | Maximum depth, Gini or entropy criterion, minimum samples per split |
+| Decision Tree | Build, compare a split and trace a prediction on Iris or Two Moons | Depth, criterion, minimum samples and threshold preview |
+| Random Forest | Inspect votes and individual trees on Overlapping Blobs or Concentric Circles | Up to 50 trees, nine per page |
+| XGBoost | Replay corrections on Nested Clusters or Two Moons | Learning rate and up to 30 rounds |
+| KNN | Drag a query on Two Moons or Overlapping Blobs | Odd K from 1 through 9 |
 
 Across the lessons, users can:
 
@@ -70,7 +73,7 @@ The implementation separates four concerns:
 3. **Lesson layouts** — a lazy dispatcher selects either the shared gradient-descent layout or the tree-specific dual visualization.
 4. **Presentation** — `BaseLayout` owns the common concept panel, controls, code panel, keyboard behavior, help, and error states.
 
-This boundary is intentional: UI code consumes the integrated engine rather than importing experimental implementations from `port/`. Random Forest and XGBoost files in that directory are staging work, not shipped lessons.
+This boundary is intentional: UI code consumes the integrated engine rather than importing experimental implementations from `port/`. The ensemble lessons use the integrated code in `engine/forest.ts` and `engine/boost.ts`. Files under `port/` remain experimental.
 
 ## Design decisions worth noting
 
@@ -104,7 +107,7 @@ The UI test configuration isolates modules between files so component mocks cann
 
 The November 6 functional-review fixes and their retained regression checks are documented in [Functional review fixes](./docs/FUNCTIONAL_REVIEW_FIXES.md), including desktop/mobile before-and-after browser references. The updated local verification passed 85 engine tests, 431 UI tests, 8 production-browser tests, and the production build. `npm run test:e2e` now builds before testing the production preview.
 
-- The project teaches four algorithms; the staged ensemble implementations are not yet integrated.
+- Seven lessons are available. The ensembles are bounded educational implementations for two normalized features and binary labels.
 - Visualizations use small, embedded 2D datasets for clarity, not large-scale model training.
 - The Decision Tree controller still computes on the main thread, unlike the worker-backed gradient lessons.
 - The browser suite covers core training and usability regressions in Chromium, Firefox, and WebKit. Physical-device and screen-reader checks are separate.

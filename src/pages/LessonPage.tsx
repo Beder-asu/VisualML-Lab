@@ -33,11 +33,9 @@ const layoutMap: Record<string, React.ComponentType<{ algorithm: any }>> = {
     logisticRegression: GradientDescentLayout,
     svm: GradientDescentLayout,
     decisionTree: DecisionTreeLayout,
+    knn: lazy(() => import('./layouts/Neighbors').then(m=>({default:m.Neighbors}))),
     xgboost: LabLayout,
     randomForest: LabLayout,
-    // Future layouts can be added here:
-    // randomForest: RandomForestLayout,
-    // xgboost: XGBoostLayout,
 };
 
 /**
