@@ -13,6 +13,7 @@ export function Header() {
         { path: '/lesson/logisticRegression', label: 'Logistic Regression' },
         { path: '/lesson/svm', label: 'SVM' },
         { path: '/lesson/decisionTree', label: 'Decision Tree' },
+        { path: '/lesson/randomForest', label: 'Random Forest' },
     ];
 
     return (
@@ -30,12 +31,12 @@ export function Header() {
                     </div>
 
                     {/* Navigation Links */}
-                    <nav className="hidden lg:flex gap-6 items-center">
+                    <nav className="hidden lg:flex lg:gap-2 xl:gap-5 items-center">
                         {links.map((link) => (
                             <Link
                                 key={link.path}
                                 to={link.path}
-                                className={`font-medium text-sm transition-colors whitespace-nowrap ${location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path))
+                                className={`font-medium text-xs xl:text-sm transition-colors whitespace-nowrap ${location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path))
                                         ? 'text-indigo-600'
                                         : 'text-gray-500 hover:text-indigo-600'
                                     }`}
