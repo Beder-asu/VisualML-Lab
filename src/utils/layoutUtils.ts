@@ -28,7 +28,7 @@ export type AlgorithmFamily = 'gradient-descent' | 'tree-based' | 'ensemble' | '
  * - svm: 'blobs' - Non-linear separation
  * - decisionTree: 'iris-2d' - Multi-class classification
  * - randomForest: 'overlap' - Complex boundaries
- * - xgboost: 'blobs' - Gradient boosting demonstration
+ * - xgboost: 'nested' - Gradient boosting demonstration
  * 
  * @param {string} algorithm - The algorithm identifier (e.g., 'linearRegression', 'svm')
  * @returns {string} The default dataset name for the algorithm
@@ -45,7 +45,7 @@ export function getDefaultDataset(algorithm: string): string {
         svm: 'blobs',
         decisionTree: 'iris-2d',
         randomForest: 'overlap',
-        xgboost: 'blobs',
+        xgboost: 'nested',
     };
     return datasetMap[algorithm] || 'iris-2d';
 }
