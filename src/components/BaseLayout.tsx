@@ -129,7 +129,7 @@ export const BaseLayout: React.FC<BaseLayoutProps> = React.memo(({
                     {/* Main content area with controls and visualization (Requirements 1.2, 1.3, 10.1, 10.2) */}
                     {/* This is where algorithm-specific content is rendered via slots */}
                     <main
-                        className={`min-w-0 space-y-6 ${gridLayout === 'default' && showConceptPanel ? 'lg:col-span-2' : ''
+                        className={`min-w-0 space-y-6 ${gridLayout === 'default' ? (showConceptPanel ? 'lg:col-span-2' : 'lg:col-span-3') : ''
                             }`}
                         aria-label="Interactive visualization and controls"
                         role="main"
