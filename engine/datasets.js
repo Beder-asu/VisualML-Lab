@@ -170,10 +170,12 @@ function buildLinear() {
 // ---------------------------------------------------------------------------
 
 /** @type {Map<string, () => object>} */
+import {synthetic} from './synthetic.js';
 const DATASET_FACTORIES = new Map([
     ['iris-2d', buildIris2d],
     ['blobs', buildBlobs],
     ['linear', buildLinear],
+    ['moons', () => synthetic('moons')],
 ]);
 
 /** @type {Map<string, object>} */

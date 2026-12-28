@@ -11,6 +11,7 @@ import { X, Keyboard } from 'lucide-react';
 
 interface HelpModalProps {
     isOpen: boolean;
+    queryOnly?: boolean;
     onClose: () => void;
 }
 
@@ -42,7 +43,12 @@ const shortcuts: ShortcutItem[] = [
     },
 ];
 
-export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
+export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, queryOnly = false }) => {
+    const available = queryOnly ? [
+        { key: 'Arrows', description: 'Move the focused query point' },
+        { key: 'R', description: 'Reset the lesson' },
+        ...shortcuts.slice(3),
+    ] : shortcuts;
     // Handle escape key to close modal
     useEffect(() => {
         if (!isOpen) return;
@@ -141,11 +147,11 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
                     {/* Content */}
                     <div className="p-6">
                         <p className="text-sm text-gray-600 mb-6">
-                            Use these keyboard shortcuts to control training and navigate the interface efficiently.
+                            {queryOnly ? 'Focus the plot to move the query point.' : 'Use these keyboard shortcuts to control training and navigate the interface efficiently.'}
                         </p>
 
                         <div className="space-y-3">
-                            {shortcuts.map((shortcut, index) => (
+                            {available.map((shortcut, index) => (
                                 <div
                                     key={index}
                                     className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
