@@ -12,6 +12,18 @@ export interface AlgorithmCode {
 }
 
 export const algorithmCode: Record<string, AlgorithmCode> = {
+    randomForest: {
+        javascript: `// Aggregate binary predictions from fitted trees
+function classify(trees, point) {
+  const b = trees.filter(t => t.predict(point) === 1).length
+  return 2*b === trees.length ? "Tie" : 2*b > trees.length ? "B" : "A"
+}`,
+        python: `def classify(trees, point):
+    votes = sum(t.predict([point])[0] for t in trees)
+    if 2 * votes == len(trees):
+        return "Tie"
+    return "B" if 2 * votes > len(trees) else "A"`,
+    },
     linearRegression: {
         javascript: `class LinearRegression {
     constructor(lr = 0.1, nIter = 1000) {

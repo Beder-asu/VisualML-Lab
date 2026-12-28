@@ -5,6 +5,16 @@ export interface ConceptContent {
 
 // Export the concept data for use in components
 export const conceptData: Record<string, ConceptContent> = {
+    randomForest: {
+        title: "Random Forest",
+        markdown: `**One point, many paths**
+
+Each tree learns from a sample drawn with replacement. At each split it considers a random feature first. Different trees can disagree near the overlap.
+
+**Try it** Move the diamond between the clusters. Step to add a tree, then select a thumbnail to trace its vote.
+
+Every tree gets one vote, even on another page. A tied leaf chooses A. Equal forest votes show a tie. The share of votes is not a calibrated probability.`
+    },
     linearRegression: {
         title: "Linear Regression",
         markdown: `
@@ -102,22 +112,7 @@ Deeper trees capture complex patterns but can overfit. Controlled via:
 Traverse from root to leaf based on split rules and return the leaf's class prediction.
 `
     },
-    randomForest: {
-        title: "Random Forest",
-        markdown: `
-**Description:** An **ensemble** of Decision Trees, each trained on a random subset of data and features. Reduces overfitting and improves generalization.
 
-**How it works (Bagging):**
-1. **Bootstrap**: sample $m$ rows with replacement
-2. **Feature subsampling**: select $\\sqrt{n}$ features
-3. Train a Decision Tree on the subset
-4. Repeat to build $T$ trees
-
-**Aggregation:**
-- **Classification:** Majority vote → $\\hat{y} = \\text{mode}(\\hat{y}_1, \\ldots, \\hat{y}_T)$
-- **Regression:** Average → $\\hat{y} = \\frac{1}{T}\\sum\\hat{y}_t$
-`
-    },
     xgboost: {
         title: "XGBoost (Gradient Boosted Trees)",
         markdown: `

@@ -16,6 +16,7 @@ import { LayoutErrorBoundary } from '../components/LayoutErrorBoundary';
  * This reduces the initial bundle size and improves performance.
  */
 const GradientDescentLayout = lazy(() => import('./layouts/GradientDescentLayout').then(module => ({ default: module.GradientDescentLayout })));
+const LabLayout = lazy(() => import('./layouts/LabLayout').then(module => ({default:module.LabLayout})));
 const DecisionTreeLayout = lazy(() => import('./layouts/DecisionTreeLayout').then(module => ({ default: module.DecisionTreeLayout })));
 
 /**
@@ -32,6 +33,7 @@ const layoutMap: Record<string, React.ComponentType<{ algorithm: any }>> = {
     logisticRegression: GradientDescentLayout,
     svm: GradientDescentLayout,
     decisionTree: DecisionTreeLayout,
+    randomForest: LabLayout,
     // Future layouts can be added here:
     // randomForest: RandomForestLayout,
     // xgboost: XGBoostLayout,
@@ -87,7 +89,7 @@ const LessonPage: React.FC = () => {
     return (
         <LayoutErrorBoundary>
             <Suspense fallback={<LoadingSpinner />}>
-                <LayoutComponent algorithm={algorithm} />
+                <LayoutComponent key={algorithm} algorithm={algorithm} />
             </Suspense>
         </LayoutErrorBoundary>
     );

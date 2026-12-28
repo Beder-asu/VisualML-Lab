@@ -40,6 +40,13 @@ const algorithms: AlgorithmCard[] = [
         description: 'Watch a decision tree grow level-by-level and see how it partitions the feature space into rectangular regions.',
         category: 'classification',
         icon: <GitBranch className="w-8 h-8 text-purple-500" />
+    },
+    {
+        id: 'randomForest',
+        name: 'Random Forest',
+        description: 'Grow a forest and trace the votes behind a prediction.',
+        category: 'classification',
+        icon: <Activity className="w-8 h-8 text-indigo-600" />
     }
 ]
 

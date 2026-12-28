@@ -455,7 +455,7 @@ describe('Layout System - Property-Based Tests', () => {
         });
 
         it('should redirect to home for invalid algorithms', async () => {
-            const invalidAlgorithms = ['invalidAlgorithm', 'randomForest', 'xgboost'];
+            const invalidAlgorithms = ['invalidAlgorithm', 'randomForestOld', 'xgboostOld'];
 
             for (const algorithm of invalidAlgorithms) {
                 const { unmount } = render(

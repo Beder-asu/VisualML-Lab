@@ -19,8 +19,8 @@ describe('layoutUtils', () => {
             expect(getDefaultDataset('decisionTree')).toBe('iris-2d');
         });
 
-        it('returns "blobs" for randomForest', () => {
-            expect(getDefaultDataset('randomForest')).toBe('blobs');
+        it('returns "overlap" for randomForest', () => {
+            expect(getDefaultDataset('randomForest')).toBe('overlap');
         });
 
         it('returns "blobs" for xgboost', () => {
