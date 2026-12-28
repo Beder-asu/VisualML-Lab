@@ -13,6 +13,7 @@ export function Header() {
         { path: '/lesson/logisticRegression', label: 'Logistic Regression' },
         { path: '/lesson/svm', label: 'SVM' },
         { path: '/lesson/decisionTree', label: 'Decision Tree' },
+        { path: '/lesson/knn', label: 'KNN' },
         { path: '/lesson/xgboost', label: 'XGBoost' },
         { path: '/lesson/randomForest', label: 'Random Forest' },
     ];

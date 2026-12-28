@@ -54,6 +54,13 @@ const algorithms: AlgorithmCard[] = [
         description: 'Follow how each new tree adjusts a prediction.',
         category: 'classification',
         icon: <Activity className="w-8 h-8 text-indigo-600" />
+    },
+    {
+        id: 'knn',
+        name: 'KNN',
+        description: 'Move a point and see its nearest neighbors vote.',
+        category: 'classification',
+        icon: <Activity className="w-8 h-8 text-indigo-600" />
     }
 ]
 

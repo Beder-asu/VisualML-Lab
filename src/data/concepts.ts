@@ -25,6 +25,16 @@ Start with equal odds. Each small tree adjusts a running score. An orange bar ra
 
 A smaller learning rate takes shorter steps. Changing it restarts training because each tree depends on the previous scores.`
     },
+    knn: {
+        title: "KNN",
+        markdown: `**Who is closest?**
+
+Move the diamond to ask which class fits that location. The K nearest samples each have one vote. Distance is measured along two normalized axes.
+
+**Try it** Keep the point still and increase K. More distant neighbors can change the result. Moving only the diamond leaves the colored regions fixed.
+
+Equal distances are resolved by sample order. Odd K prevents a tied vote.`
+    },
     linearRegression: {
         title: "Linear Regression",
         markdown: `

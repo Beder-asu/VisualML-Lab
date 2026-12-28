@@ -17,7 +17,7 @@
  * 
  * @typedef {'gradient-descent' | 'tree-based' | 'ensemble' | 'unknown'} AlgorithmFamily
  */
-export type AlgorithmFamily = 'gradient-descent' | 'tree-based' | 'ensemble' | 'unknown';
+export type AlgorithmFamily = 'gradient-descent' | 'tree-based' | 'ensemble' | 'neighbors' | 'unknown';
 
 /**
  * Maps algorithm names to their default datasets.
@@ -26,7 +26,7 @@ export type AlgorithmFamily = 'gradient-descent' | 'tree-based' | 'ensemble' | '
  * - linearRegression: 'linear' - Simple linear relationship
  * - logisticRegression: 'iris-2d' - Binary classification
  * - svm: 'blobs' - Non-linear separation
- * - decisionTree: 'iris-2d' - Multi-class classification
+ * - decisionTree: 'iris-2d' - Setosa versus other
  * - randomForest: 'overlap' - Complex boundaries
  * - xgboost: 'nested' - Gradient boosting demonstration
  * 
@@ -44,6 +44,7 @@ export function getDefaultDataset(algorithm: string): string {
         logisticRegression: 'iris-2d',
         svm: 'blobs',
         decisionTree: 'iris-2d',
+        knn: 'moons',
         randomForest: 'overlap',
         xgboost: 'nested',
     };
@@ -78,6 +79,7 @@ export function getAlgorithmFamily(algorithm: string): AlgorithmFamily {
         logisticRegression: 'gradient-descent',
         svm: 'gradient-descent',
         decisionTree: 'tree-based',
+        knn: 'neighbors',
         randomForest: 'ensemble',
         xgboost: 'ensemble',
     };

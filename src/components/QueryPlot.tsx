@@ -103,7 +103,12 @@ export function QueryPlot({
                         >
                             {data.y[i] ? <rect x="-3" y="-3" width="6" height="6" /> : <circle r="3.2" />}
                             {(wrong.includes(i) || links.includes(i)) && (
-                                <circle r="6" stroke="#172554" fill="none" strokeWidth="1.4" />
+                                <circle
+                                    r={wrong.includes(i) && links.length ? 10 : 6}
+                                    stroke="#172554"
+                                    fill="none"
+                                    strokeWidth="1.4"
+                                />
                             )}
                         </g>
                     ))}

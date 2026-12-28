@@ -35,6 +35,18 @@ def probability(trees, point, rate):
     score = sum(rate * tree.predict([point])[0] for tree in trees)
     return 1 / (1 + exp(-score))`,
     },
+    knn: {
+        javascript: `// rows have x, y and label fields
+function predict(rows, x, y, k) {
+  const d = a => Math.hypot(a.x - x, a.y - y)
+  const near = [...rows].sort((a,b) => d(a)-d(b)).slice(0,k)
+  return Number(near.filter(a => a.label === 1).length > k/2)
+}`,
+        python: `from math import hypot
+def predict(rows, x, y, k):
+    near = sorted(rows, key=lambda r: hypot(r[0]-x, r[1]-y))[:k]
+    return int(sum(r[2] for r in near) > k/2)`,
+    },
     linearRegression: {
         javascript: `class LinearRegression {
     constructor(lr = 0.1, nIter = 1000) {
