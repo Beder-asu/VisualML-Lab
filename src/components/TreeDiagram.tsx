@@ -34,6 +34,7 @@ interface TreeDiagramProps {
     treeData: TreeState;
     currentDepth: number;
     highlightedNode: string | null;
+    pathIds?: string[];
     onNodeHover: (nodeId: string | null) => void;
     onNodeClick?: (nodeId: string) => void;
     zoom: number;
@@ -46,6 +47,7 @@ const TreeDiagram: React.FC<TreeDiagramProps> = ({
     treeData,
     currentDepth,
     highlightedNode,
+    pathIds,
     onNodeHover,
     onNodeClick,
     zoom,
@@ -428,7 +430,7 @@ const TreeDiagram: React.FC<TreeDiagramProps> = ({
                             key={node.data.id}
                             node={node}
                             id={`${treeId}-${node.data.id}`}
-                            highlightedNode={highlightedNode}
+                            highlightedNode={highlightedNode} pathIds={pathIds}
                             focusedNode={focusedNodeId}
                             onNodeHover={onNodeHover}
                             onNodeClick={onNodeClick}
@@ -453,6 +455,7 @@ interface TreeNodeComponentProps {
     id: string;
     node: HierarchyPointNode<any>;
     highlightedNode: string | null;
+    pathIds?: string[];
     focusedNode: string | null;
     onNodeHover: (nodeId: string | null) => void;
     onNodeClick?: (nodeId: string) => void;
@@ -463,6 +466,7 @@ const TreeNodeComponent: React.FC<TreeNodeComponentProps> = ({
     node,
     id,
     highlightedNode,
+    pathIds,
     focusedNode,
     onNodeHover,
     onNodeClick,
@@ -470,7 +474,7 @@ const TreeNodeComponent: React.FC<TreeNodeComponentProps> = ({
 }) => {
     const nodeData = node.data;
     const isLeaf = !node.children || node.children.length === 0;
-    const isHighlighted = highlightedNode === nodeData.id;
+    const isHighlighted = highlightedNode === nodeData.id || !!pathIds?.includes(nodeData.id);
     const isFocused = focusedNode === nodeData.id;
 
     // Calculate node radius based on sample count (scale between 15-30)

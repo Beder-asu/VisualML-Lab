@@ -212,6 +212,7 @@ export const BaseLayout: React.FC<BaseLayoutProps> = React.memo(({
                 {helpModalOpen !== undefined && onToggleHelp && (
                     <HelpModal
                         isOpen={helpModalOpen}
+                        queryOnly={algorithm === 'knn' || (algorithm === 'decisionTree' && !keyboardHandlers.onStep)}
                         onClose={onToggleHelp}
                     />
                 )}
